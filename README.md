@@ -61,7 +61,7 @@ The script saves one file per dataset, such as `data/hopper-medium-v2.pkl`, for 
 
 ## Training
 
-The latest commit imports a VQ-VAE module that was never added, so `experiment.py` stops at start-up. Use the previous commit for the SimHash version:
+The code on `main` imports a VQ-VAE module that was never added, so `experiment.py` stops at start-up. Use commit `30b8d41` for the SimHash version:
 
 ```bash
 git checkout 30b8d41
@@ -105,10 +105,10 @@ Average scores are within 5 points of DT on every task, with no consistent gain.
 ## Known issues
 
 - **Visit counts are constant.** `SimHash.count(..., save=False)` always returns 1 and overwrites the stored count. Training and evaluation both call it this way, so the model receives no real information about visits. The results above therefore do not show whether visit counts help.
-- **The latest commit does not start.** `exploration/vqvae.py` is empty, but `experiment.py` imports from it.
+- **The code on `main` does not start.** `exploration/vqvae.py` is empty, but `experiment.py` imports from it.
 - **DT and BC cannot be trained from `experiment.py`.** The data loader returns the extra visit-count field, which the `dt` and `bc` trainers do not expect. For the baselines, use the [original DT code](https://github.com/kzl/decision-transformer).
 - **`--beta` has no effect.** It is read but never applied to the visit counts.
-- **Fixed output path.** The latest commit writes evaluation states to `/kaggle/working/`.
+- **Fixed output path.** The code on `main` writes evaluation states to `/kaggle/working/`.
 
 ## References
 
